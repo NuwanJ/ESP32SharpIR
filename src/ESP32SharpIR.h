@@ -11,6 +11,16 @@
 
 //#define DEBUG
 
+// DEBUG_PRINT(rawDistance, "%f")   prints "rawDistance=12.340000 " (stays on the line)
+// DEBUG_PRINTLN(rawDistance, "%f") prints "rawDistance=12.340000" and ends the line
+#ifdef DEBUG
+  #define DEBUG_PRINT(var, fmt)   Serial.printf(#var "=" fmt " ", var)
+  #define DEBUG_PRINTLN(var, fmt) Serial.printf(#var "=" fmt "\n", var)
+#else
+  #define DEBUG_PRINT(var, fmt)   do {} while (0)
+  #define DEBUG_PRINTLN(var, fmt) do {} while (0)
+#endif
+
 class ESP32SharpIR
 {
   public:
