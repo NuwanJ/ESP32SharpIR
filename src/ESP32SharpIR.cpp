@@ -21,9 +21,8 @@ float ESP32SharpIR::getDistanceFloat(bool avoidBurstRead ) {
   rawDistance = getRawDistance(avoidBurstRead);
   average = (alpha * rawDistance) + (1 - alpha) * average;  			// exponential smoothing
 
-#ifdef DEBUG
-  Serial.printf("%f %f\n", rawDistance, average);
-#endif
+  DEBUG_PRINT(rawDistance, "%f");
+  DEBUG_PRINTLN(average, "%f");
 
   return average;
 }
